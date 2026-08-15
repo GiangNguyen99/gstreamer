@@ -1,0 +1,33 @@
+
+
+gcc basic-tutorial-.c -o basic-tutorial- `pkg-config --cflags --libs gstreamer-1.0`
+
+EXAMPLE:
+gcc basic-tutorial-1.c -o basic-tutorial-1 `pkg-config --cflags --libs gstreamer-1.0`
+gcc basic-tutorial-2.c -o basic-tutorial-2 `pkg-config --cflags --libs gstreamer-1.0`
+
+
+gcc 01-my-test-gtreamer.c -o build/01-my-test-gtreamer `pkg-config --cflags --libs gstreamer-1.0`
+gcc 02-my-test-gtreamer_manual.c -o build/02-my-test-gtreamer_manual `pkg-config --cflags --libs gstreamer-1.0`
+gcc 03-my-test-gtreamer.c -o build/03-my-test-gtreamer `pkg-config --cflags --libs gstreamer-1.0`
+gcc 04-my-test-gtreamer.c -o build/04-my-test-gtreamer `pkg-config --cflags --libs gstreamer-1.0`
+gcc 05-my-test-gtreamer.c -o build/05-my-test-gtreamer `pkg-config --cflags --libs gtk+-3.0 gstreamer-1.0`
+gcc 06-my-test-gtreamer.c -o build/06-my-test-gtreamer `pkg-config --cflags --libs gstreamer-1.0`
+gcc 07-my-test-gtreamer.c -o build/07-my-test-gtreamer `pkg-config --cflags --libs gstreamer-1.0`
+gcc 08-my-test-gtreamer.c -o build/08-my-test-gtreamer `pkg-config --cflags --libs gstreamer-1.0 gstreamer-audio-1.0`
+gcc 09-my-test-gtreamer.c -o build/09-my-test-gtreamer `pkg-config --cflags --libs gstreamer-1.0 gstreamer-pbutils-1.0`
+
+
+
+
+TẠO GRAPH:
+
+export GST_DEBUG_DUMP_DOT_DIR=/mnt/c/Users/Admin/Documents/gstreamer/subprojects/gst-docs/examples/tutorials/MY-TEST/graph
+
+gst-launch-1.0 videotestsrc ! videoconvert ! autovideosink
+
+convert tất cả .dot sang .png:
+
+for f in graph/*.dot; do
+    dot -Tpng "$f" -o "${f%.dot}.png"
+done

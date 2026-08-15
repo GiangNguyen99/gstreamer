@@ -1,0 +1,58 @@
+digraph pipeline {
+  rankdir=LR;
+  fontname="sans";
+  fontsize="10";
+  labelloc=t;
+  nodesep=.1;
+  ranksep=.2;
+  label="<GstPlayBin>\nplaybin0\n[-] -> [0]\nuri=\"https://gstreamer.freedesktop.org/data/media/sintel_trailer-480p.webm\"\nsource=(GstSoupHTTPSrc) source\ncurrent-video=0\ncurrent-audio=0\naudio-sink=(GstPulseSink) pulsesink0\nvideo-sink=(GstGLImageSinkBin) glimagesinkbin0";
+  node [style="filled,rounded", shape=box, fontsize="9", fontname="sans", margin="0.0,0.0"];
+  edge [labelfontsize="6", fontsize="9", fontname="monospace"];
+  
+  legend [
+    pos="0,0!",
+    margin="0.05,0.05",
+    style="filled",
+    label="Legend\lElement-States: [~] void-pending, [0] null, [-] ready, [=] paused, [>] playing\lPad-Activation: [-] none, [>] push, [<] pull\lPad-Flags: [b]locked, [f]lushing, [b]locking, [E]OS; upper-case is set\lPad-Task: [T] has started task, [t] has paused task\l",
+  ];
+  subgraph cluster_playsink_0x600f6ef8c160 {
+    fontname="Bitstream Vera Sans";
+    fontsize="8";
+    style="filled,rounded";
+    color=black;
+    label="GstPlaySink\nplaysink\n[-]\nflags=video+audio+text+soft-volume+deinterlace+soft-colorbalance\nvideo-sink=(GstGLImageSinkBin) glimagesinkbin0\naudio-sink=(GstPulseSink) pulsesink0\nsend-event-mode=first";
+    fillcolor="#ffffff";
+    subgraph cluster_audiotee_0x7cb5c0005540 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstTee\naudiotee\n[-]\nnum-src-pads=1";
+      subgraph cluster_audiotee_0x7cb5c0005540_sink {
+        label="";
+        style="invis";
+        audiotee_0x7cb5c0005540_sink_0x7cb5bc31cb10 [color=black, fillcolor="#aaaaff", label="sink\n[-][bFb]", height="0.2", style="filled,solid"];
+      }
+
+      subgraph cluster_audiotee_0x7cb5c0005540_src {
+        label="";
+        style="invis";
+        audiotee_0x7cb5c0005540_src_0_0x7cb5c809e5a0 [color=black, fillcolor="#ffaaaa", label="src_0\n[-][bFb]", height="0.2", style="filled,dashed"];
+      }
+
+      audiotee_0x7cb5c0005540_sink_0x7cb5bc31cb10 -> audiotee_0x7cb5c0005540_src_0_0x7cb5c809e5a0 [style="invis"];
+      fillcolor="#aaffaa";
+    }
+
+    subgraph cluster_streamsynchronizer0_0x600f6ef8e0c0 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstStreamSynchronizer\nstreamsynchronizer0\n[-]";
+      fillcolor="#ffffff";
+    }
+
+  }
+
+}

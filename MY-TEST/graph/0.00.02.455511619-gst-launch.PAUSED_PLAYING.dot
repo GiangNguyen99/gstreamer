@@ -1,0 +1,836 @@
+digraph pipeline {
+  rankdir=LR;
+  fontname="sans";
+  fontsize="10";
+  labelloc=t;
+  nodesep=.1;
+  ranksep=.2;
+  label="<GstPlayBin>\nplaybin0\n[>]\ncurrent-uri=\"https://gstreamer.freedesktop.org/data/media/sintel_trailer-480p.webm\"\nsource=(GstSoupHTTPSrc) source\nn-video=1\ncurrent-video=0\nn-audio=1\ncurrent-audio=0\naudio-sink=(GstPulseSink) pulsesink0\nvideo-sink=(GstGLImageSinkBin) glimagesinkbin0\nvideo-stream-combiner=(GstInputSelector) inputselector0\naudio-stream-combiner=(GstInputSelector) inputselector1\nsample=((GstSample*) 0x7cb57c016a60)";
+  node [style="filled,rounded", shape=box, fontsize="9", fontname="sans", margin="0.0,0.0"];
+  edge [labelfontsize="6", fontsize="9", fontname="monospace"];
+  
+  legend [
+    pos="0,0!",
+    margin="0.05,0.05",
+    style="filled",
+    label="Legend\lElement-States: [~] void-pending, [0] null, [-] ready, [=] paused, [>] playing\lPad-Activation: [-] none, [>] push, [<] pull\lPad-Flags: [b]locked, [f]lushing, [b]locking, [E]OS; upper-case is set\lPad-Task: [T] has started task, [t] has paused task\l",
+  ];
+  subgraph cluster_inputselector1_0x7cb5bc303770 {
+    fontname="Bitstream Vera Sans";
+    fontsize="8";
+    style="filled,rounded";
+    color=black;
+    label="GstInputSelector\ninputselector1\n[>]\nn-pads=1\nactive-pad=(GstSelectorPad) sink_0";
+    subgraph cluster_inputselector1_0x7cb5bc303770_sink {
+      label="";
+      style="invis";
+      inputselector1_0x7cb5bc303770_sink_0_0x7cb5c80323b0 [color=black, fillcolor="#aaaaff", label="sink_0\nrunning-time=1121000000\ntags=((GstTagList*) 0x7cb5c800a320)\nactive=TRUE\nalways-ok=FALSE\n[>][bfb]", height="0.2", style="filled,dashed"];
+    }
+
+    subgraph cluster_inputselector1_0x7cb5bc303770_src {
+      label="";
+      style="invis";
+      inputselector1_0x7cb5bc303770_src_0x7cb5bc31c8c0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+    }
+
+    inputselector1_0x7cb5bc303770_sink_0_0x7cb5c80323b0 -> inputselector1_0x7cb5bc303770_src_0x7cb5bc31c8c0 [style="invis"];
+    fillcolor="#aaffaa";
+  }
+
+  inputselector1_0x7cb5bc303770_src_0x7cb5bc31c8c0 -> playsink_0x600f6ef8c160_audio_sink_0x7cb5cc0478b0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+  subgraph cluster_inputselector0_0x7cb5bc303610 {
+    fontname="Bitstream Vera Sans";
+    fontsize="8";
+    style="filled,rounded";
+    color=black;
+    label="GstInputSelector\ninputselector0\n[>]\nn-pads=1\nactive-pad=(GstSelectorPad) sink_0";
+    subgraph cluster_inputselector0_0x7cb5bc303610_sink {
+      label="";
+      style="invis";
+      inputselector0_0x7cb5bc303610_sink_0_0x7cb5c80320b0 [color=black, fillcolor="#aaaaff", label="sink_0\nrunning-time=125000000\ntags=((GstTagList*) 0x7cb5c0020940)\nactive=TRUE\nalways-ok=FALSE\n[>][bfb]", height="0.2", style="filled,dashed"];
+    }
+
+    subgraph cluster_inputselector0_0x7cb5bc303610_src {
+      label="";
+      style="invis";
+      inputselector0_0x7cb5bc303610_src_0x7cb5bc31c670 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+    }
+
+    inputselector0_0x7cb5bc303610_sink_0_0x7cb5c80320b0 -> inputselector0_0x7cb5bc303610_src_0x7cb5bc31c670 [style="invis"];
+    fillcolor="#aaffaa";
+  }
+
+  inputselector0_0x7cb5bc303610_src_0x7cb5bc31c670 -> playsink_0x600f6ef8c160_video_sink_0x7cb5cc047b20 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+  subgraph cluster_uridecodebin0_0x600f6ef900a0 {
+    fontname="Bitstream Vera Sans";
+    fontsize="8";
+    style="filled,rounded";
+    color=black;
+    label="GstURIDecodeBin\nuridecodebin0\n[>]\nuri=\"https://gstreamer.freedesktop.org/data/media/sintel_trailer-480p.webm\"\nsource=(GstSoupHTTPSrc) source\ncaps=video/x-raw(ANY); audio/x-raw(ANY); text/x-raw(ANY); subpicture/x-dvd; subpictur…";
+    subgraph cluster_uridecodebin0_0x600f6ef900a0_src {
+      label="";
+      style="invis";
+      _proxypad5_0x600f6ef91d50 [color=black, fillcolor="#ffdddd", label="proxypad5\n[>][bfb]", height="0.2", style="filled,solid"];
+    _proxypad5_0x600f6ef91d50 -> uridecodebin0_0x600f6ef900a0_src_0_0x7cb5cc0473d0 [style=dashed, minlen=0]
+      uridecodebin0_0x600f6ef900a0_src_0_0x7cb5cc0473d0 [color=black, fillcolor="#ffdddd", label="src_0\n[>][bfb]", height="0.2", style="filled,dotted"];
+      _proxypad6_0x7cb5c802c0d0 [color=black, fillcolor="#ffdddd", label="proxypad6\n[>][bfb]", height="0.2", style="filled,solid"];
+    _proxypad6_0x7cb5c802c0d0 -> uridecodebin0_0x600f6ef900a0_src_1_0x7cb5cc047640 [style=dashed, minlen=0]
+      uridecodebin0_0x600f6ef900a0_src_1_0x7cb5cc047640 [color=black, fillcolor="#ffdddd", label="src_1\n[>][bfb]", height="0.2", style="filled,dotted"];
+    }
+
+    fillcolor="#ffffff";
+    subgraph cluster_queue2_0_0x7cb5cc04a000 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstQueue2\nqueue2-0\n[>]\ncurrent-level-buffers=43\ncurrent-level-bytes=399894\nmax-size-buffers=0\nuse-buffering=TRUE\navg-in-rate=37666\nbitrate=1538934";
+      subgraph cluster_queue2_0_0x7cb5cc04a000_sink {
+        label="";
+        style="invis";
+        queue2_0_0x7cb5cc04a000_sink_0x600f6efb2e20 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      subgraph cluster_queue2_0_0x7cb5cc04a000_src {
+        label="";
+        style="invis";
+        queue2_0_0x7cb5cc04a000_src_0x600f6efb3070 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb][T]", height="0.2", style="filled,solid"];
+      }
+
+      queue2_0_0x7cb5cc04a000_sink_0x600f6efb2e20 -> queue2_0_0x7cb5cc04a000_src_0x600f6efb3070 [style="invis"];
+      fillcolor="#aaffaa";
+    }
+
+    queue2_0_0x7cb5cc04a000_src_0x600f6efb3070 -> decodebin0_0x7cb5cc042120_sink_0x7cb5cc046050 [label="video/webm\l"]
+    subgraph cluster_decodebin0_0x7cb5cc042120 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstDecodeBin\ndecodebin0\n[>]\ncaps=video/x-raw(ANY); audio/x-raw(ANY); text/x-raw(ANY); subpicture/x-dvd; subpictur…\nsink-caps=video/webm";
+      subgraph cluster_decodebin0_0x7cb5cc042120_sink {
+        label="";
+        style="invis";
+        _proxypad0_0x600f6ef90a50 [color=black, fillcolor="#ddddff", label="proxypad0\n[>][bfb]", height="0.2", style="filled,solid"];
+      decodebin0_0x7cb5cc042120_sink_0x7cb5cc046050 -> _proxypad0_0x600f6ef90a50 [style=dashed, minlen=0]
+        decodebin0_0x7cb5cc042120_sink_0x7cb5cc046050 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      subgraph cluster_decodebin0_0x7cb5cc042120_src {
+        label="";
+        style="invis";
+        _proxypad2_0x600f6ef91630 [color=black, fillcolor="#ffdddd", label="proxypad2\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad2_0x600f6ef91630 -> decodebin0_0x7cb5cc042120_src_0_0x7cb5cc042e20 [style=dashed, minlen=0]
+        decodebin0_0x7cb5cc042120_src_0_0x7cb5cc042e20 [color=black, fillcolor="#ffdddd", label="src_0\n[>][bfb]", height="0.2", style="filled,dotted"];
+        _proxypad4_0x600f6ef913d0 [color=black, fillcolor="#ffdddd", label="proxypad4\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad4_0x600f6ef913d0 -> decodebin0_0x7cb5cc042120_src_1_0x7cb5cc0430b0 [style=dashed, minlen=0]
+        decodebin0_0x7cb5cc042120_src_1_0x7cb5cc0430b0 [color=black, fillcolor="#ffdddd", label="src_1\n[>][bfb]", height="0.2", style="filled,dotted"];
+      }
+
+      decodebin0_0x7cb5cc042120_sink_0x7cb5cc046050 -> decodebin0_0x7cb5cc042120_src_0_0x7cb5cc042e20 [style="invis"];
+      fillcolor="#ffffff";
+      subgraph cluster_vorbisdec0_0x7cb5bc3271d0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstVorbisDec\nvorbisdec0\n[>]";
+        subgraph cluster_vorbisdec0_0x7cb5bc3271d0_sink {
+          label="";
+          style="invis";
+          vorbisdec0_0x7cb5bc3271d0_sink_0x7cb5bc2c1cc0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_vorbisdec0_0x7cb5bc3271d0_src {
+          label="";
+          style="invis";
+          vorbisdec0_0x7cb5bc3271d0_src_0x7cb5bc31c1d0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        vorbisdec0_0x7cb5bc3271d0_sink_0x7cb5bc2c1cc0 -> vorbisdec0_0x7cb5bc3271d0_src_0x7cb5bc31c1d0 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      vorbisdec0_0x7cb5bc3271d0_src_0x7cb5bc31c1d0 -> _proxypad4_0x600f6ef913d0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+      subgraph cluster_vp8dec0_0x7cb5bc2fbad0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstVP8Dec\nvp8dec0\n[>]";
+        subgraph cluster_vp8dec0_0x7cb5bc2fbad0_sink {
+          label="";
+          style="invis";
+          vp8dec0_0x7cb5bc2fbad0_sink_0x7cb5bc2c0ee0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_vp8dec0_0x7cb5bc2fbad0_src {
+          label="";
+          style="invis";
+          vp8dec0_0x7cb5bc2fbad0_src_0x7cb5bc2c1130 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        vp8dec0_0x7cb5bc2fbad0_sink_0x7cb5bc2c0ee0 -> vp8dec0_0x7cb5bc2fbad0_src_0x7cb5bc2c1130 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      vp8dec0_0x7cb5bc2fbad0_src_0x7cb5bc2c1130 -> _proxypad2_0x600f6ef91630 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+      subgraph cluster_multiqueue0_0x7cb5bc2b6060 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstMultiQueue\nmultiqueue0\n[>]\nmax-size-bytes=8388608\nmax-size-time=0";
+        subgraph cluster_multiqueue0_0x7cb5bc2b6060_sink {
+          label="";
+          style="invis";
+          multiqueue0_0x7cb5bc2b6060_sink_0_0x600f6efb3760 [color=black, fillcolor="#aaaaff", label="sink_0\ncurrent-level-buffers=24\ncurrent-level-bytes=24488\ncurrent-level-time=1000000000\n[>][bfb]", height="0.2", style="filled,dashed"];
+          multiqueue0_0x7cb5bc2b6060_sink_1_0x7cb5bc2c15d0 [color=black, fillcolor="#aaaaff", label="sink_1\ncurrent-level-buffers=4\ncurrent-level-bytes=671\ncurrent-level-time=86000000\n[>][bfb]", height="0.2", style="filled,dashed"];
+        }
+
+        subgraph cluster_multiqueue0_0x7cb5bc2b6060_src {
+          label="";
+          style="invis";
+          multiqueue0_0x7cb5bc2b6060_src_0_0x600f6efb39b0 [color=black, fillcolor="#ffaaaa", label="src_0\ncurrent-level-buffers=24\ncurrent-level-bytes=24488\ncurrent-level-time=1000000000\n[>][bfb][T]", height="0.2", style="filled,dotted"];
+          multiqueue0_0x7cb5bc2b6060_src_1_0x7cb5bc2c1820 [color=black, fillcolor="#ffaaaa", label="src_1\ncurrent-level-buffers=4\ncurrent-level-bytes=671\ncurrent-level-time=86000000\n[>][bfb][T]", height="0.2", style="filled,dotted"];
+        }
+
+        multiqueue0_0x7cb5bc2b6060_sink_0_0x600f6efb3760 -> multiqueue0_0x7cb5bc2b6060_src_0_0x600f6efb39b0 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      multiqueue0_0x7cb5bc2b6060_src_0_0x600f6efb39b0 -> vp8dec0_0x7cb5bc2fbad0_sink_0x7cb5bc2c0ee0 [label="video/x-vp8\l               width: 854\l              height: 480\l           framerate: 0/1\l"]
+      multiqueue0_0x7cb5bc2b6060_src_1_0x7cb5bc2c1820 -> vorbisdec0_0x7cb5bc3271d0_sink_0x7cb5bc2c1cc0 [label="audio/x-vorbis\l            channels: 2\l                rate: 48000\l        streamheader: < (buffer)01766f7262... >\l"]
+      subgraph cluster_matroskademux0_0x7cb5bc2b0070 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstMatroskaDemux\nmatroskademux0\n[>]";
+        subgraph cluster_matroskademux0_0x7cb5bc2b0070_sink {
+          label="";
+          style="invis";
+          matroskademux0_0x7cb5bc2b0070_sink_0x600f6efb32c0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_matroskademux0_0x7cb5bc2b0070_src {
+          label="";
+          style="invis";
+          matroskademux0_0x7cb5bc2b0070_video_0_0x600f6efb3510 [color=black, fillcolor="#ffaaaa", label="video_0\n[>][bfb]", height="0.2", style="filled,dotted"];
+          matroskademux0_0x7cb5bc2b0070_audio_0_0x7cb5bc2c1380 [color=black, fillcolor="#ffaaaa", label="audio_0\n[>][bfb]", height="0.2", style="filled,dotted"];
+        }
+
+        matroskademux0_0x7cb5bc2b0070_sink_0x600f6efb32c0 -> matroskademux0_0x7cb5bc2b0070_video_0_0x600f6efb3510 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      matroskademux0_0x7cb5bc2b0070_video_0_0x600f6efb3510 -> multiqueue0_0x7cb5bc2b6060_sink_0_0x600f6efb3760 [label="video/x-vp8\l               width: 854\l              height: 480\l           framerate: 0/1\l"]
+      matroskademux0_0x7cb5bc2b0070_audio_0_0x7cb5bc2c1380 -> multiqueue0_0x7cb5bc2b6060_sink_1_0x7cb5bc2c15d0 [label="audio/x-vorbis\l            channels: 2\l                rate: 48000\l        streamheader: < (buffer)01766f7262... >\l"]
+      subgraph cluster_typefind_0x600f6efba790 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstTypeFindElement\ntypefind\n[>]\ncaps=video/webm\nforce-caps=video/webm";
+        subgraph cluster_typefind_0x600f6efba790_sink {
+          label="";
+          style="invis";
+          typefind_0x600f6efba790_sink_0x600f6efb2980 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_typefind_0x600f6efba790_src {
+          label="";
+          style="invis";
+          typefind_0x600f6efba790_src_0x600f6efb2bd0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        typefind_0x600f6efba790_sink_0x600f6efb2980 -> typefind_0x600f6efba790_src_0x600f6efb2bd0 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      _proxypad0_0x600f6ef90a50 -> typefind_0x600f6efba790_sink_0x600f6efb2980 [label="video/webm\l"]
+      typefind_0x600f6efba790_src_0x600f6efb2bd0 -> matroskademux0_0x7cb5bc2b0070_sink_0x600f6efb32c0 [label="video/webm\l"]
+    }
+
+    decodebin0_0x7cb5cc042120_src_0_0x7cb5cc042e20 -> _proxypad5_0x600f6ef91d50 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+    decodebin0_0x7cb5cc042120_src_1_0x7cb5cc0430b0 -> _proxypad6_0x7cb5c802c0d0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    subgraph cluster_typefindelement0_0x600f6efba010 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstTypeFindElement\ntypefindelement0\n[>]\ncaps=video/webm";
+      subgraph cluster_typefindelement0_0x600f6efba010_sink {
+        label="";
+        style="invis";
+        typefindelement0_0x600f6efba010_sink_0x600f6efb2290 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      subgraph cluster_typefindelement0_0x600f6efba010_src {
+        label="";
+        style="invis";
+        typefindelement0_0x600f6efba010_src_0x600f6efb24e0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      typefindelement0_0x600f6efba010_sink_0x600f6efb2290 -> typefindelement0_0x600f6efba010_src_0x600f6efb24e0 [style="invis"];
+      fillcolor="#aaffaa";
+    }
+
+    typefindelement0_0x600f6efba010_src_0x600f6efb24e0 -> queue2_0_0x7cb5cc04a000_sink_0x600f6efb2e20 [label="video/webm\l"]
+    subgraph cluster_source_0x600f6efb18e0 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstSoupHTTPSrc\nsource\n[>]\nblocksize=32768\nlocation=\"https://gstreamer.freedesktop.org/data/media/sintel_trailer-480p.webm\"\nuser-id=NULL\nuser-pw=NULL\nproxy-id=NULL\nproxy-pw=NULL";
+      subgraph cluster_source_0x600f6efb18e0_src {
+        label="";
+        style="invis";
+        source_0x600f6efb18e0_src_0x600f6efb2040 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb][T]", height="0.2", style="filled,solid"];
+      }
+
+      fillcolor="#ffaaaa";
+    }
+
+    source_0x600f6efb18e0_src_0x600f6efb2040 -> typefindelement0_0x600f6efba010_sink_0x600f6efb2290 [label="ANY"]
+  }
+
+  uridecodebin0_0x600f6ef900a0_src_0_0x7cb5cc0473d0 -> inputselector0_0x7cb5bc303610_sink_0_0x7cb5c80320b0 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+  uridecodebin0_0x600f6ef900a0_src_1_0x7cb5cc047640 -> inputselector1_0x7cb5bc303770_sink_0_0x7cb5c80323b0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+  subgraph cluster_playsink_0x600f6ef8c160 {
+    fontname="Bitstream Vera Sans";
+    fontsize="8";
+    style="filled,rounded";
+    color=black;
+    label="GstPlaySink\nplaysink\n[>]\nflags=video+audio+text+soft-volume+deinterlace+soft-colorbalance\nsample=((GstSample*) 0x7cb57c016b40)\nvideo-sink=(GstGLImageSinkBin) glimagesinkbin0\naudio-sink=(GstPulseSink) pulsesink0\nsend-event-mode=first";
+    subgraph cluster_playsink_0x600f6ef8c160_sink {
+      label="";
+      style="invis";
+      _proxypad7_0x7cb5c802c330 [color=black, fillcolor="#ddddff", label="proxypad7\n[>][bfb]", height="0.2", style="filled,solid"];
+    playsink_0x600f6ef8c160_audio_sink_0x7cb5cc0478b0 -> _proxypad7_0x7cb5c802c330 [style=dashed, minlen=0]
+      playsink_0x600f6ef8c160_audio_sink_0x7cb5cc0478b0 [color=black, fillcolor="#ddddff", label="audio_sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad8_0x7cb5c802c590 [color=black, fillcolor="#ddddff", label="proxypad8\n[>][bfb]", height="0.2", style="filled,solid"];
+    playsink_0x600f6ef8c160_video_sink_0x7cb5cc047b20 -> _proxypad8_0x7cb5c802c590 [style=dashed, minlen=0]
+      playsink_0x600f6ef8c160_video_sink_0x7cb5cc047b20 [color=black, fillcolor="#ddddff", label="video_sink\n[>][bfb]", height="0.2", style="filled,solid"];
+    }
+
+    fillcolor="#ffffff";
+    subgraph cluster_abin_0x7cb5c80373f0 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstBin\nabin\n[>]";
+      subgraph cluster_abin_0x7cb5c80373f0_sink {
+        label="";
+        style="invis";
+        _proxypad16_0x7cb5c802dd50 [color=black, fillcolor="#ddddff", label="proxypad16\n[>][bfb]", height="0.2", style="filled,solid"];
+      abin_0x7cb5c80373f0_sink_0x7cb5c803eef0 -> _proxypad16_0x7cb5c802dd50 [style=dashed, minlen=0]
+        abin_0x7cb5c80373f0_sink_0x7cb5c803eef0 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      fillcolor="#ffffff";
+      subgraph cluster_aconv_0x7cb5bc2f0b70 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstPlaySinkAudioConvert\naconv\n[>]\nuse-converters=TRUE";
+        subgraph cluster_aconv_0x7cb5bc2f0b70_sink {
+          label="";
+          style="invis";
+          _proxypad14_0x7cb5c802d890 [color=black, fillcolor="#ddddff", label="proxypad14\n[>][bfb]", height="0.2", style="filled,solid"];
+        aconv_0x7cb5bc2f0b70_sink_0x7cb5c803ea10 -> _proxypad14_0x7cb5c802d890 [style=dashed, minlen=0]
+          aconv_0x7cb5bc2f0b70_sink_0x7cb5c803ea10 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_aconv_0x7cb5bc2f0b70_src {
+          label="";
+          style="invis";
+          _proxypad15_0x7cb5c802daf0 [color=black, fillcolor="#ffdddd", label="proxypad15\n[>][bfb]", height="0.2", style="filled,solid"];
+        _proxypad15_0x7cb5c802daf0 -> aconv_0x7cb5bc2f0b70_src_0x7cb5c803ec80 [style=dashed, minlen=0]
+          aconv_0x7cb5bc2f0b70_src_0x7cb5c803ec80 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        aconv_0x7cb5bc2f0b70_sink_0x7cb5c803ea10 -> aconv_0x7cb5bc2f0b70_src_0x7cb5c803ec80 [style="invis"];
+        fillcolor="#ffffff";
+        subgraph cluster_resample_0x7cb5c80a9ad0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstAudioResample\nresample\n[>]";
+          subgraph cluster_resample_0x7cb5c80a9ad0_sink {
+            label="";
+            style="invis";
+            resample_0x7cb5c80a9ad0_sink_0x7cb5c80a6330 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_resample_0x7cb5c80a9ad0_src {
+            label="";
+            style="invis";
+            resample_0x7cb5c80a9ad0_src_0x7cb5c80a6580 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          resample_0x7cb5c80a9ad0_sink_0x7cb5c80a6330 -> resample_0x7cb5c80a9ad0_src_0x7cb5c80a6580 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+        resample_0x7cb5c80a9ad0_src_0x7cb5c80a6580 -> _proxypad15_0x7cb5c802daf0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+        subgraph cluster_conv_0x7cb5c80a4860 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstAudioConvert\nconv\n[>]";
+          subgraph cluster_conv_0x7cb5c80a4860_sink {
+            label="";
+            style="invis";
+            conv_0x7cb5c80a4860_sink_0x7cb5c8049cb0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_conv_0x7cb5c80a4860_src {
+            label="";
+            style="invis";
+            conv_0x7cb5c80a4860_src_0x7cb5c80a60e0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          conv_0x7cb5c80a4860_sink_0x7cb5c8049cb0 -> conv_0x7cb5c80a4860_src_0x7cb5c80a60e0 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+        _proxypad14_0x7cb5c802d890 -> conv_0x7cb5c80a4860_sink_0x7cb5c8049cb0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+        conv_0x7cb5c80a4860_src_0x7cb5c80a60e0 -> resample_0x7cb5c80a9ad0_sink_0x7cb5c80a6330 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+        subgraph cluster_identity_0x7cb5c809d350 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstIdentity\nidentity\n[>]\nsignal-handoffs=FALSE";
+          subgraph cluster_identity_0x7cb5c809d350_sink {
+            label="";
+            style="invis";
+            identity_0x7cb5c809d350_sink_0x7cb5c8049370 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_identity_0x7cb5c809d350_src {
+            label="";
+            style="invis";
+            identity_0x7cb5c809d350_src_0x7cb5c80495c0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          identity_0x7cb5c809d350_sink_0x7cb5c8049370 -> identity_0x7cb5c809d350_src_0x7cb5c80495c0 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+      }
+
+      aconv_0x7cb5bc2f0b70_src_0x7cb5c803ec80 -> pulsesink0_0x7cb5bc314480_sink_0x7cb5bc2c1a70 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+      subgraph cluster_aqueue_0x7cb5c8032970 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstQueue\naqueue\n[>]\ncurrent-level-buffers=47\ncurrent-level-bytes=385024\ncurrent-level-time=1003000000\nsilent=TRUE";
+        subgraph cluster_aqueue_0x7cb5c8032970_sink {
+          label="";
+          style="invis";
+          aqueue_0x7cb5c8032970_sink_0x7cb5c8048ed0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_aqueue_0x7cb5c8032970_src {
+          label="";
+          style="invis";
+          aqueue_0x7cb5c8032970_src_0x7cb5c8049120 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb][T]", height="0.2", style="filled,solid"];
+        }
+
+        aqueue_0x7cb5c8032970_sink_0x7cb5c8048ed0 -> aqueue_0x7cb5c8032970_src_0x7cb5c8049120 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      _proxypad16_0x7cb5c802dd50 -> aqueue_0x7cb5c8032970_sink_0x7cb5c8048ed0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+      aqueue_0x7cb5c8032970_src_0x7cb5c8049120 -> aconv_0x7cb5bc2f0b70_sink_0x7cb5c803ea10 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+      subgraph cluster_pulsesink0_0x7cb5bc314480 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstPulseSink\npulsesink0\n[>]\nenable-last-sample=FALSE\ndevice=\"RDPSink\"\ncurrent-device=\"RDPSink\"\ndevice-name=\"RDP Sink\"";
+        subgraph cluster_pulsesink0_0x7cb5bc314480_sink {
+          label="";
+          style="invis";
+          pulsesink0_0x7cb5bc314480_sink_0x7cb5bc2c1a70 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        fillcolor="#aaaaff";
+      }
+
+    }
+
+    subgraph cluster_vbin_0x7cb5c80370b0 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstBin\nvbin\n[>]";
+      subgraph cluster_vbin_0x7cb5c80370b0_sink {
+        label="";
+        style="invis";
+        _proxypad11_0x7cb5c802ccb0 [color=black, fillcolor="#ddddff", label="proxypad11\n[>][bfb]", height="0.2", style="filled,solid"];
+      vbin_0x7cb5c80370b0_sink_0x7cb5c803e2c0 -> _proxypad11_0x7cb5c802ccb0 [style=dashed, minlen=0]
+        vbin_0x7cb5c80370b0_sink_0x7cb5c803e2c0 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      fillcolor="#ffffff";
+      subgraph cluster_vconv_0x7cb5bc2f0970 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstPlaySinkVideoConvert\nvconv\n[>]\nuse-converters=TRUE";
+        subgraph cluster_vconv_0x7cb5bc2f0970_sink {
+          label="";
+          style="invis";
+          _proxypad9_0x7cb5c802c7f0 [color=black, fillcolor="#ddddff", label="proxypad9\n[>][bfb]", height="0.2", style="filled,solid"];
+        vconv_0x7cb5bc2f0970_sink_0x7cb5cc047d90 -> _proxypad9_0x7cb5c802c7f0 [style=dashed, minlen=0]
+          vconv_0x7cb5bc2f0970_sink_0x7cb5cc047d90 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_vconv_0x7cb5bc2f0970_src {
+          label="";
+          style="invis";
+          _proxypad10_0x7cb5c802ca50 [color=black, fillcolor="#ffdddd", label="proxypad10\n[>][bfb]", height="0.2", style="filled,solid"];
+        _proxypad10_0x7cb5c802ca50 -> vconv_0x7cb5bc2f0970_src_0x7cb5c803e050 [style=dashed, minlen=0]
+          vconv_0x7cb5bc2f0970_src_0x7cb5c803e050 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        vconv_0x7cb5bc2f0970_sink_0x7cb5cc047d90 -> vconv_0x7cb5bc2f0970_src_0x7cb5c803e050 [style="invis"];
+        fillcolor="#ffffff";
+        subgraph cluster_scale_0x7cb5c80740c0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstVideoScale\nscale\n[>]\nqos=TRUE";
+          subgraph cluster_scale_0x7cb5c80740c0_sink {
+            label="";
+            style="invis";
+            scale_0x7cb5c80740c0_sink_0x7cb5c80480f0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_scale_0x7cb5c80740c0_src {
+            label="";
+            style="invis";
+            scale_0x7cb5c80740c0_src_0x7cb5c8048340 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          scale_0x7cb5c80740c0_sink_0x7cb5c80480f0 -> scale_0x7cb5c80740c0_src_0x7cb5c8048340 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+        scale_0x7cb5c80740c0_src_0x7cb5c8048340 -> _proxypad10_0x7cb5c802ca50 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+        subgraph cluster_conv_0x7cb5c8072bf0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstVideoConvert\nconv\n[>]\nqos=TRUE";
+          subgraph cluster_conv_0x7cb5c8072bf0_sink {
+            label="";
+            style="invis";
+            conv_0x7cb5c8072bf0_sink_0x7cb5bc31db40 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_conv_0x7cb5c8072bf0_src {
+            label="";
+            style="invis";
+            conv_0x7cb5c8072bf0_src_0x7cb5bc31dd90 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          conv_0x7cb5c8072bf0_sink_0x7cb5bc31db40 -> conv_0x7cb5c8072bf0_src_0x7cb5bc31dd90 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+        _proxypad9_0x7cb5c802c7f0 -> conv_0x7cb5c8072bf0_sink_0x7cb5bc31db40 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+        conv_0x7cb5c8072bf0_src_0x7cb5bc31dd90 -> scale_0x7cb5c80740c0_sink_0x7cb5c80480f0 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+        subgraph cluster_identity_0x7cb5c80404d0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstIdentity\nidentity\n[>]\nsignal-handoffs=FALSE";
+          subgraph cluster_identity_0x7cb5c80404d0_sink {
+            label="";
+            style="invis";
+            identity_0x7cb5c80404d0_sink_0x7cb5bc31d200 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_identity_0x7cb5c80404d0_src {
+            label="";
+            style="invis";
+            identity_0x7cb5c80404d0_src_0x7cb5bc31d450 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          identity_0x7cb5c80404d0_sink_0x7cb5bc31d200 -> identity_0x7cb5c80404d0_src_0x7cb5bc31d450 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+      }
+
+      vconv_0x7cb5bc2f0970_src_0x7cb5c803e050 -> glimagesinkbin0_0x7cb5bc2df020_sink_0x7cb5cc046a10 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+      subgraph cluster_vqueue_0x7cb5c8032670 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstQueue\nvqueue\n[>]\ncurrent-level-buffers=3\ncurrent-level-bytes=1848960\ncurrent-level-time=125000000\nmax-size-buffers=3\nmax-size-bytes=0\nmax-size-time=0\nsilent=TRUE";
+        subgraph cluster_vqueue_0x7cb5c8032670_sink {
+          label="";
+          style="invis";
+          vqueue_0x7cb5c8032670_sink_0x7cb5bc31cd60 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_vqueue_0x7cb5c8032670_src {
+          label="";
+          style="invis";
+          vqueue_0x7cb5c8032670_src_0x7cb5bc31cfb0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb][T]", height="0.2", style="filled,solid"];
+        }
+
+        vqueue_0x7cb5c8032670_sink_0x7cb5bc31cd60 -> vqueue_0x7cb5c8032670_src_0x7cb5bc31cfb0 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      _proxypad11_0x7cb5c802ccb0 -> vqueue_0x7cb5c8032670_sink_0x7cb5bc31cd60 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+      vqueue_0x7cb5c8032670_src_0x7cb5bc31cfb0 -> vconv_0x7cb5bc2f0970_sink_0x7cb5cc047d90 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+      subgraph cluster_glimagesinkbin0_0x7cb5bc2df020 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstGLImageSinkBin\nglimagesinkbin0\n[>]\nsink=(GstGLImageSink) sink\nmax-lateness=5000000\nqos=TRUE\nlast-sample=((GstSample*) 0x7cb57c016c20)\npixel-aspect-ratio=0/1\ncontext=(GstGLContextEGL) glcontextegl0";
+        subgraph cluster_glimagesinkbin0_0x7cb5bc2df020_sink {
+          label="";
+          style="invis";
+          _proxypad3_0x600f6ef91890 [color=black, fillcolor="#ddddff", label="proxypad3\n[>][bfb]", height="0.2", style="filled,solid"];
+        glimagesinkbin0_0x7cb5bc2df020_sink_0x7cb5cc046a10 -> _proxypad3_0x600f6ef91890 [style=dashed, minlen=0]
+          glimagesinkbin0_0x7cb5bc2df020_sink_0x7cb5cc046a10 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        fillcolor="#ffffff";
+        subgraph cluster_sink_0x7cb5bc2f6d30 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstGLImageSink\nsink\n[>]\nmax-lateness=5000000\nqos=TRUE\nlast-sample=((GstSample*) 0x7cb57c016d00)\nprocessing-deadline=15000000\npixel-aspect-ratio=0/1\ncontext=(GstGLContextEGL) glcontextegl0";
+          subgraph cluster_sink_0x7cb5bc2f6d30_sink {
+            label="";
+            style="invis";
+            sink_0x7cb5bc2f6d30_sink_0x7cb5bc2c0c90 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          fillcolor="#aaaaff";
+        }
+
+        subgraph cluster_glcolorbalance0_0x7cb5bc2ed900 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstGLColorBalance\nglcolorbalance0\n[>]\nqos=TRUE\ncontext=(GstGLContextEGL) glcontextegl0";
+          subgraph cluster_glcolorbalance0_0x7cb5bc2ed900_sink {
+            label="";
+            style="invis";
+            glcolorbalance0_0x7cb5bc2ed900_sink_0x7cb5bc2c07f0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_glcolorbalance0_0x7cb5bc2ed900_src {
+            label="";
+            style="invis";
+            glcolorbalance0_0x7cb5bc2ed900_src_0x7cb5bc2c0a40 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          glcolorbalance0_0x7cb5bc2ed900_sink_0x7cb5bc2c07f0 -> glcolorbalance0_0x7cb5bc2ed900_src_0x7cb5bc2c0a40 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+        glcolorbalance0_0x7cb5bc2ed900_src_0x7cb5bc2c0a40 -> sink_0x7cb5bc2f6d30_sink_0x7cb5bc2c0c90 [label="video/x-raw(memory:GLMemory)\l              format: RGBA\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l      texture-target: 2D\l"]
+        subgraph cluster_glcolorconvertelement0_0x7cb5bc2e67a0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstGLColorConvertElement\nglcolorconvertelement0\n[>]\nqos=TRUE\ncontext=(GstGLContextEGL) glcontextegl0";
+          subgraph cluster_glcolorconvertelement0_0x7cb5bc2e67a0_sink {
+            label="";
+            style="invis";
+            glcolorconvertelement0_0x7cb5bc2e67a0_sink_0x7cb5bc2c05a0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_glcolorconvertelement0_0x7cb5bc2e67a0_src {
+            label="";
+            style="invis";
+            glcolorconvertelement0_0x7cb5bc2e67a0_src_0x600f6efb3c00 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          glcolorconvertelement0_0x7cb5bc2e67a0_sink_0x7cb5bc2c05a0 -> glcolorconvertelement0_0x7cb5bc2e67a0_src_0x600f6efb3c00 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+        glcolorconvertelement0_0x7cb5bc2e67a0_src_0x600f6efb3c00 -> glcolorbalance0_0x7cb5bc2ed900_sink_0x7cb5bc2c07f0 [label="video/x-raw(memory:GLMemory)\l              format: RGBA\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l      texture-target: 2D\l"]
+        subgraph cluster_gluploadelement0_0x7cb5bc2e6410 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style="filled,rounded";
+          color=black;
+          label="GstGLUploadElement\ngluploadelement0\n[>]\nqos=TRUE\ncontext=(GstGLContextEGL) glcontextegl0";
+          subgraph cluster_gluploadelement0_0x7cb5bc2e6410_sink {
+            label="";
+            style="invis";
+            gluploadelement0_0x7cb5bc2e6410_sink_0x7cb5bc2c0100 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          subgraph cluster_gluploadelement0_0x7cb5bc2e6410_src {
+            label="";
+            style="invis";
+            gluploadelement0_0x7cb5bc2e6410_src_0x7cb5bc2c0350 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          }
+
+          gluploadelement0_0x7cb5bc2e6410_sink_0x7cb5bc2c0100 -> gluploadelement0_0x7cb5bc2e6410_src_0x7cb5bc2c0350 [style="invis"];
+          fillcolor="#aaffaa";
+        }
+
+        _proxypad3_0x600f6ef91890 -> gluploadelement0_0x7cb5bc2e6410_sink_0x7cb5bc2c0100 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+        gluploadelement0_0x7cb5bc2e6410_src_0x7cb5bc2c0350 -> glcolorconvertelement0_0x7cb5bc2e67a0_sink_0x7cb5bc2c05a0 [label="video/x-raw(memory:GLMemory)\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l      texture-target: 2D\l"]
+      }
+
+    }
+
+    subgraph cluster_vdbin_0x7cb5c8037250 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstBin\nvdbin\n[>]";
+      subgraph cluster_vdbin_0x7cb5c8037250_sink {
+        label="";
+        style="invis";
+        _proxypad12_0x7cb5c802d3d0 [color=black, fillcolor="#ddddff", label="proxypad12\n[>][bfb]", height="0.2", style="filled,solid"];
+      vdbin_0x7cb5c8037250_sink_0x7cb5c803e530 -> _proxypad12_0x7cb5c802d3d0 [style=dashed, minlen=0]
+        vdbin_0x7cb5c8037250_sink_0x7cb5c803e530 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      subgraph cluster_vdbin_0x7cb5c8037250_src {
+        label="";
+        style="invis";
+        _proxypad13_0x7cb5c802d630 [color=black, fillcolor="#ffdddd", label="proxypad13\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad13_0x7cb5c802d630 -> vdbin_0x7cb5c8037250_src_0x7cb5c803e7a0 [style=dashed, minlen=0]
+        vdbin_0x7cb5c8037250_src_0x7cb5c803e7a0 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      vdbin_0x7cb5c8037250_sink_0x7cb5c803e530 -> vdbin_0x7cb5c8037250_src_0x7cb5c803e7a0 [style="invis"];
+      fillcolor="#ffffff";
+      subgraph cluster_deinterlace_0x7cb5c8095430 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstDeinterlace\ndeinterlace\n[>]";
+        subgraph cluster_deinterlace_0x7cb5c8095430_sink {
+          label="";
+          style="invis";
+          deinterlace_0x7cb5c8095430_sink_0x7cb5c8048a30 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_deinterlace_0x7cb5c8095430_src {
+          label="";
+          style="invis";
+          deinterlace_0x7cb5c8095430_src_0x7cb5c8048c80 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        deinterlace_0x7cb5c8095430_sink_0x7cb5c8048a30 -> deinterlace_0x7cb5c8095430_src_0x7cb5c8048c80 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      deinterlace_0x7cb5c8095430_src_0x7cb5c8048c80 -> _proxypad13_0x7cb5c802d630 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+      subgraph cluster_vdconv_0x7cb5c8089bf0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style="filled,rounded";
+        color=black;
+        label="GstVideoConvert\nvdconv\n[>]\nqos=TRUE";
+        subgraph cluster_vdconv_0x7cb5c8089bf0_sink {
+          label="";
+          style="invis";
+          vdconv_0x7cb5c8089bf0_sink_0x7cb5c8048590 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        subgraph cluster_vdconv_0x7cb5c8089bf0_src {
+          label="";
+          style="invis";
+          vdconv_0x7cb5c8089bf0_src_0x7cb5c80487e0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        }
+
+        vdconv_0x7cb5c8089bf0_sink_0x7cb5c8048590 -> vdconv_0x7cb5c8089bf0_src_0x7cb5c80487e0 [style="invis"];
+        fillcolor="#aaffaa";
+      }
+
+      _proxypad12_0x7cb5c802d3d0 -> vdconv_0x7cb5c8089bf0_sink_0x7cb5c8048590 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+      vdconv_0x7cb5c8089bf0_src_0x7cb5c80487e0 -> deinterlace_0x7cb5c8095430_sink_0x7cb5c8048a30 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+    }
+
+    vdbin_0x7cb5c8037250_src_0x7cb5c803e7a0 -> vbin_0x7cb5c80370b0_sink_0x7cb5c803e2c0 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+    subgraph cluster_audiotee_0x7cb5c0005540 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstTee\naudiotee\n[>]\nnum-src-pads=1";
+      subgraph cluster_audiotee_0x7cb5c0005540_sink {
+        label="";
+        style="invis";
+        audiotee_0x7cb5c0005540_sink_0x7cb5bc31cb10 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      }
+
+      subgraph cluster_audiotee_0x7cb5c0005540_src {
+        label="";
+        style="invis";
+        audiotee_0x7cb5c0005540_src_0_0x7cb5c809e5a0 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+      }
+
+      audiotee_0x7cb5c0005540_sink_0x7cb5bc31cb10 -> audiotee_0x7cb5c0005540_src_0_0x7cb5c809e5a0 [style="invis"];
+      fillcolor="#aaffaa";
+    }
+
+    _proxypad7_0x7cb5c802c330 -> audiotee_0x7cb5c0005540_sink_0x7cb5bc31cb10 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    audiotee_0x7cb5c0005540_src_0_0x7cb5c809e5a0 -> streamsynchronizer0_0x600f6ef8e0c0_sink_1_0x7cb5c809e0e0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    subgraph cluster_streamsynchronizer0_0x600f6ef8e0c0 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style="filled,rounded";
+      color=black;
+      label="GstStreamSynchronizer\nstreamsynchronizer0\n[>]";
+      subgraph cluster_streamsynchronizer0_0x600f6ef8e0c0_sink {
+        label="";
+        style="invis";
+        streamsynchronizer0_0x600f6ef8e0c0_sink_0_0x7cb5c802cf00 [color=black, fillcolor="#aaaaff", label="sink_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+        streamsynchronizer0_0x600f6ef8e0c0_sink_1_0x7cb5c809e0e0 [color=black, fillcolor="#aaaaff", label="sink_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+      }
+
+      subgraph cluster_streamsynchronizer0_0x600f6ef8e0c0_src {
+        label="";
+        style="invis";
+        streamsynchronizer0_0x600f6ef8e0c0_src_0_0x7cb5c802d160 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dotted"];
+        streamsynchronizer0_0x600f6ef8e0c0_src_1_0x7cb5c809e340 [color=black, fillcolor="#ffaaaa", label="src_1\n[>][bfb]", height="0.2", style="filled,dotted"];
+      }
+
+      streamsynchronizer0_0x600f6ef8e0c0_sink_0_0x7cb5c802cf00 -> streamsynchronizer0_0x600f6ef8e0c0_src_0_0x7cb5c802d160 [style="invis"];
+      fillcolor="#aaffaa";
+    }
+
+    streamsynchronizer0_0x600f6ef8e0c0_src_0_0x7cb5c802d160 -> vdbin_0x7cb5c8037250_sink_0x7cb5c803e530 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+    _proxypad8_0x7cb5c802c590 -> streamsynchronizer0_0x600f6ef8e0c0_sink_0_0x7cb5c802cf00 [label="video/x-raw\l              format: I420\l               width: 854\l              height: 480\l      interlace-mode: progressive\l      multiview-mode: mono\l     multiview-flags: 0:ffffffff:/right-view...\l  pixel-aspect-ratio: 1/1\l           framerate: 0/1\l"]
+    streamsynchronizer0_0x600f6ef8e0c0_src_1_0x7cb5c809e340 -> abin_0x7cb5c80373f0_sink_0x7cb5c803eef0 [label="audio/x-raw\l              format: F32LE\l              layout: interleaved\l                rate: 48000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+  }
+
+}
